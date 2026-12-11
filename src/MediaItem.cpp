@@ -1,5 +1,7 @@
 ﻿#include "MediaItem.h"
 #include <utility>
+#include <algorithm>
+#include <cctype>
 
 namespace bookstore {
 
@@ -27,5 +29,18 @@ const std::string& MediaItem::getTitle() const noexcept { return title_; }
 std::shared_ptr<const Author> MediaItem::getAuthor() const noexcept { return author_; }
 std::string MediaItem::getAuthorName() const { return author_->getFullName(); }
 double MediaItem::getBasePrice() const noexcept { return basePrice_; }
+
+bool MediaItem::matchesQuery(const std::string& query) const {
+    if (query.empty()) return true;
+    auto toLower = [](std::string s) {
+        std::transform(s.begin(), s.end(), s.begin(),
+                       [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+        return s;
+    };
+    std::string q = toLower(query);
+    return toLower(title_).find(q) != std::string::npos ||
+           toLower(isbn_).find(q) != std::string::npos ||
+           toLower(author_->getFullName()).find(q) != std::string::npos;
+}
 
 } // namespace bookstore

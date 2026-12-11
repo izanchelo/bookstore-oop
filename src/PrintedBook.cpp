@@ -9,7 +9,8 @@ PrintedBook::PrintedBook(std::string isbn, std::string title, std::shared_ptr<co
     : MediaItem(std::move(isbn), std::move(title), std::move(author), basePrice),
       pages_(pages),
       hardcover_(hardcover),
-      stock_(stock) {
+      stock_(stock),
+      discountPercent_(0.0) {
     if (pages_ <= 0) {
         throw std::invalid_argument("Page count must be positive");
     }
@@ -39,8 +40,18 @@ void PrintedBook::sell(int amount) {
     stock_ -= amount;
 }
 
+void PrintedBook::applySeasonalDiscount(double percent) {
+    if (percent < 0.0 || percent > 40.0) {
+        throw std::invalid_argument("Printed book seasonal discount must be 0..40%");
+    }
+    discountPercent_ = percent;
+}
+
+double PrintedBook::getCurrentDiscount() const noexcept { return discountPercent_; }
+
 double PrintedBook::calculateFinalPrice() const noexcept {
-    return hardcover_ ? (basePrice_ + 120.0) : basePrice_;
+    double raw = hardcover_ ? (basePrice_ + 120.0) : basePrice_;
+    return raw * (1.0 - discountPercent_ / 100.0);
 }
 
 std::string PrintedBook::getFormatInfo() const {
