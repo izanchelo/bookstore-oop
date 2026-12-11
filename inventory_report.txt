@@ -1,0 +1,4 @@
+Catalog (2 items):
+  1. [978-0-321-56384-2] "The C++ Programming Language" by Bjarne Stroustrup (Printed (1368 pages, hardcover)) - 1570 UAH
+  2. [978-0-13-499783-4] "A Tour of C++" by Bjarne Stroustrup (E-Book (EPUB, 14 MB)) - 680 UAH
+Total inventory value: 2250 UAH

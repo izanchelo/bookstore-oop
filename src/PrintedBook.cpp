@@ -1,4 +1,5 @@
 ﻿#include "PrintedBook.h"
+#include "BookstoreExceptions.h"
 #include <utility>
 #include <stdexcept>
 
@@ -35,7 +36,7 @@ void PrintedBook::sell(int amount) {
         throw std::invalid_argument("Sell amount must be positive");
     }
     if (amount > stock_) {
-        throw std::runtime_error("Not enough printed books in stock");
+        throw OutOfStockException(getIsbn(), amount, stock_);
     }
     stock_ -= amount;
 }
