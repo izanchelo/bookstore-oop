@@ -3,6 +3,7 @@
 #include <string>
 #include <memory>
 #include <stdexcept>
+#include <ostream>
 #include "Author.h"
 #include "ISearchable.h"
 
@@ -24,6 +25,9 @@ public:
     virtual double calculateFinalPrice() const noexcept = 0;
     virtual std::string getFormatInfo() const = 0;
 
+    bool operator==(const MediaItem& other) const noexcept;
+    bool operator!=(const MediaItem& other) const noexcept;
+
 protected:
     double basePrice_;
 
@@ -32,5 +36,7 @@ private:
     std::string title_;
     std::shared_ptr<const Author> author_;
 };
+
+std::ostream& operator<<(std::ostream& os, const MediaItem& item);
 
 } // namespace bookstore

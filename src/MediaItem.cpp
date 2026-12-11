@@ -43,4 +43,19 @@ bool MediaItem::matchesQuery(const std::string& query) const {
            toLower(author_->getFullName()).find(q) != std::string::npos;
 }
 
+bool MediaItem::operator==(const MediaItem& other) const noexcept {
+    return isbn_ == other.isbn_;
+}
+
+bool MediaItem::operator!=(const MediaItem& other) const noexcept {
+    return !(*this == other);
+}
+
+std::ostream& operator<<(std::ostream& os, const MediaItem& item) {
+    os << "[" << item.getIsbn() << "] \"" << item.getTitle() << "\" by "
+       << item.getAuthorName() << " (" << item.getFormatInfo()
+       << ") - " << item.calculateFinalPrice() << " UAH";
+    return os;
+}
+
 } // namespace bookstore

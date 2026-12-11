@@ -1,5 +1,5 @@
 ﻿cmake_minimum_required(VERSION 3.16)
-project(BookstoreOOP VERSION 0.5.0 LANGUAGES CXX)
+project(BookstoreOOP VERSION 0.6.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -46,6 +46,7 @@ add_executable(bookstore_tests
     tests/test_relations.cpp
     tests/test_inheritance.cpp
     tests/test_interfaces.cpp
+    tests/test_operators.cpp
 )
 target_link_libraries(bookstore_tests PRIVATE bookstore_core GTest::gtest_main)
 
