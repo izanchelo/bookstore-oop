@@ -1,5 +1,5 @@
-cmake_minimum_required(VERSION 3.16)
-project(BookstoreOOP VERSION 0.1.0 LANGUAGES CXX)
+﻿cmake_minimum_required(VERSION 3.16)
+project(BookstoreOOP VERSION 0.2.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -25,13 +25,18 @@ FetchContent_Declare(
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
+add_library(bookstore_core STATIC src/Book.cpp)
+target_include_directories(bookstore_core PUBLIC include)
+
 add_executable(bookstore_app src/main.cpp)
-target_include_directories(bookstore_app PRIVATE include)
+target_link_libraries(bookstore_app PRIVATE bookstore_core)
 
 enable_testing()
-add_executable(smoke_tests tests/test_smoke.cpp)
-target_include_directories(smoke_tests PRIVATE include)
-target_link_libraries(smoke_tests PRIVATE GTest::gtest_main)
+add_executable(bookstore_tests
+    tests/test_smoke.cpp
+    tests/test_book.cpp
+)
+target_link_libraries(bookstore_tests PRIVATE bookstore_core GTest::gtest_main)
 
 include(GoogleTest)
-gtest_discover_tests(smoke_tests)
+gtest_discover_tests(bookstore_tests)
