@@ -4,15 +4,15 @@
 namespace bookstore {
 
 void Book::validate(const std::string& isbn, const std::string& title,
-                    const std::string& author, double price, int stock) {
+                    const std::shared_ptr<const Author>& author, double price, int stock) {
     if (isbn.empty()) {
         throw std::invalid_argument("ISBN cannot be empty");
     }
     if (title.empty()) {
         throw std::invalid_argument("Book title cannot be empty");
     }
-    if (author.empty()) {
-        throw std::invalid_argument("Author name cannot be empty");
+    if (!author) {
+        throw std::invalid_argument("Author cannot be null");
     }
     if (price < 0.0) {
         throw std::invalid_argument("Price cannot be negative");
@@ -25,11 +25,11 @@ void Book::validate(const std::string& isbn, const std::string& title,
 Book::Book()
     : isbn_("000-0-00-000000-0"),
       title_("Untitled"),
-      author_("Unknown Author"),
+      author_(std::make_shared<Author>(1, "Unknown Author", "Unknown")),
       price_(0.0),
       stock_(0) {}
 
-Book::Book(std::string isbn, std::string title, std::string author, double price, int stock)
+Book::Book(std::string isbn, std::string title, std::shared_ptr<const Author> author, double price, int stock)
     : isbn_(std::move(isbn)),
       title_(std::move(title)),
       author_(std::move(author)),
@@ -40,7 +40,8 @@ Book::Book(std::string isbn, std::string title, std::string author, double price
 
 const std::string& Book::getIsbn() const noexcept { return isbn_; }
 const std::string& Book::getTitle() const noexcept { return title_; }
-const std::string& Book::getAuthor() const noexcept { return author_; }
+std::shared_ptr<const Author> Book::getAuthor() const noexcept { return author_; }
+std::string Book::getAuthorName() const { return author_->getFullName(); }
 double Book::getPrice() const noexcept { return price_; }
 int Book::getStock() const noexcept { return stock_; }
 bool Book::isAvailable() const noexcept { return stock_ > 0; }
